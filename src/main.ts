@@ -92,33 +92,9 @@ function frame(time: number) {
   // update + draw
   particles = particles.filter((p) => {
     const alive = updateParticle(p, mode, gravity, dt);
-    if (alive) drawParticle(ctx, p);
+    if (alive) drawParticle(ctx, p, mode);
     return alive;
   });
-
-  // connection lines between nearby particles
-  ctx.globalAlpha = 0.06;
-  ctx.strokeStyle = "#fff";
-  ctx.lineWidth = 0.5;
-  const maxDist = 80;
-  for (let i = 0; i < particles.length; i++) {
-    const a = particles[i];
-    for (let j = i + 1; j < particles.length; j++) {
-      const b = particles[j];
-      const dx = a.x - b.x;
-      const dy = a.y - b.y;
-      if (Math.abs(dx) < maxDist && Math.abs(dy) < maxDist) {
-        const d = Math.sqrt(dx * dx + dy * dy);
-        if (d < maxDist) {
-          ctx.globalAlpha = 0.06 * (1 - d / maxDist);
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-    }
-  }
 
   // HUD
   ui.textContent = `mode: ${mode}  |  particles: ${particles.length}  |  click & drag to emit  |  space to switch mode`;
